@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضبط العلامات والخطوط — OPUS Studio (Admin)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 2 · ضبط العلامات (Admin)</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.5 0 1-.2 1.4-.6.4-.4.6-.9.6-1.4v-.5c0-1.1.9-2 2-2h1c3 0 5-2 5-5 0-5.5-4.5-10-10-10z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / ضبط العلامات</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 2 · للمسؤولين فقط</div>
+  <h1>ضبط العلامات والخطوط وأنواع التصاميم</h1>
+  <p class="muted" style="font-size:17px;">هذا الفصل يخص المسؤول (مجموعة <code>OPUS Studio / Manager</code>).
+    يشرح كيف تفتح علامة تجارية (Brand)، تحمّل الخطوط، وتعرّف أنواع التصاميم. المصمم العادي لا يرى هذه القوائم.</p>
+
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>هذه الشاشات تظهر فقط لمن هو ضمن مجموعة <strong>OPUS Studio / Manager</strong>. قبل المتابعة تأكّد من صلاحيتك:
+      <span class="menu-path">
+        <strong>الإعدادات</strong>
+        <span class="sep">›</span>المستخدمون
+        <span class="sep">›</span>صلاحياتك
+      </span>
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-palette"/></svg></span>1) إضافة علامة تجارية جديدة</h2>
+
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>Brands
+    <span class="sep">›</span>New
+  </div>
+
+  <ol class="steps">
+    <li><strong>Name:</strong> اسم العلامة — مثلاً <em>NAVA</em>.</li>
+    <li><strong>Code:</strong> كود قصير فريد بأحرف إنجليزية — مثلاً <code>NAVA</code>. هذا الكود يُستخدم في توليد أسماء الملفات عند التصدير.</li>
+    <li><strong>Primary Color</strong> و <strong>Secondary Color:</strong> لون أساسي ولون ثانوي (hex). يطبّقها الاستوديو تلقائياً على النصوص والأشكال
+        عند استخدام هذه العلامة.</li>
+    <li><strong>Logo:</strong> ارفع لوغو العلامة (PNG بخلفية شفافة يُفضَّل). يظهر تلقائياً كطبقة Logo في كل مشهد جديد.</li>
+    <li><strong>Default Font Family:</strong> الخط الافتراضي (Cairo, Tajawal, Inter, IBM Plex Sans Arabic…). يجب أن يكون مُحمّلاً مسبقاً في قائمة Fonts.</li>
+    <li><strong>Active:</strong> اتركه مفعّلاً.</li>
+    <li><strong>Save.</strong></li>
+  </ol>
+
+  <div class="scenario">
+    <div class="scenario-label">أمثلة العلامات من الأسطول (واقع قواعد البيانات)</div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>الاسم</th><th>Code</th><th>مجال النشاط</th><th>الخط المقترح</th></tr></thead>
+      <tbody>
+        <tr><td>NAVA</td><td><code>NAVA</code></td><td>أزياء · جلديات · إكسسوارات</td><td>Cairo / Tajawal</td></tr>
+        <tr><td>SportMore</td><td><code>SPM</code></td><td>ملابس رياضية</td><td>Inter / IBM Plex Sans Arabic</td></tr>
+        <tr><td>InOff</td><td><code>INO</code></td><td>مطاعم · أطباق · قوائم</td><td>IBM Plex Sans Arabic</td></tr>
+        <tr><td>Clinica</td><td><code>CLN</code></td><td>عيادات تجميل · طبي</td><td>Tajawal</td></tr>
+        <tr><td>BLO</td><td><code>BLO</code></td><td>مراكز جمال · صالونات</td><td>Poppins / Tajawal</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3>ألوان العلامة (Brand Colors)</h3>
+  <p>داخل صفحة العلامة، ستجد تبويب <strong>Colors</strong>. أضف هنا الألوان الأخرى التي ستستخدمها (ليس فقط الأساسي والثانوي).
+     كل لون يحتاج اسماً (مثل <em>Accent Gold</em>) وقيمة hex. المصمم يشوفها لاحقاً ككارتات جاهزة عند إضافة طبقة نص أو شكل.</p>
+
+  <h3>أصول العلامة (Brand Assets)</h3>
+  <p>تبويب <strong>Assets</strong> يسمح برفع أصول متعددة: أيقونات، لوغوات بديلة، ختم الشركة، QR جاهز. كل أصل
+    يظهر في اللوحة ضمن مكتبة "Brand Assets" عند المصمم.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) تحميل الخطوط (Fonts)</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>Fonts
+    <span class="sep">›</span>New
+  </div>
+
+  <ol class="steps">
+    <li><strong>Family Name:</strong> اسم العائلة — مثل <em>Cairo</em>.</li>
+    <li><strong>Google Fonts Name (جديد v19.0.3):</strong> اسم الخط في Google Fonts — مثل <code>Cairo</code> أو <code>IBM+Plex+Sans+Arabic</code>. لمّا يكون معبّى، الاستوديو يحمّل الخط من <code>fonts.googleapis.com</code> مباشرة دون حاجة لرفع ملفات.</li>
+    <li><strong>AI Description (جديد):</strong> وصف سطرين يُرسل للـ AI ليدمج شخصية الخط في الصورة المولّدة (مثلاً: كوفي عربي جريء، أو سانس هندسي محايد).</li>
+    <li><strong>Example Phrase AR / EN (جديد):</strong> جملة نموذجية بالعربي والإنكليزي تُستخدم في معاينة الخط داخل الاستوديو.</li>
+    <li><strong>Weight:</strong> الوزن (300 Light, 400 Regular, 600 SemiBold, 700 Bold, 900 Black).</li>
+    <li><strong>Style:</strong> Normal أو Italic.</li>
+    <li><strong>Supports Arabic:</strong> فعّله لو الخط يدعم العربي (مهم جداً لفئات النصوص RTL).</li>
+    <li><strong>WOFF2 File / TTF File (اختياريان من v19.0.3):</strong> صار الحقلان اختياريين، لا يلزم رفع بايناري إذا وجد <code>Google Fonts Name</code>. ارفعها فقط لو الخط خاص أو تريد منع تبعية CDN.</li>
+    <li><strong>Save.</strong></li>
+  </ol>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>الاستوديو عنده 15 خط جاهز مع AI descriptor: <strong>لاتيني</strong> (Inter, Poppins, Montserrat, Playfair Display, Rubik, Bebas Neue, Oswald)
+      + <strong>عربي/ثنائي</strong> (Cairo, Tajawal, Almarai, Readex Pro, Amiri, IBM Plex Sans Arabic, Noto Kufi Arabic, Reem Kufi).</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) أنواع التصاميم (Design Types)</h2>
+
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>Design Types
+  </div>
+
+  <p>نوع التصميم يحدّد: أي حقول تظهر في استمارة المشروع (خصم، تواريخ، نص إعلان، منصة)، وما هو الـ aspect ratio الافتراضي.
+     مثلاً نوع "Sale Banner" يُظهر حقل نسبة الخصم وتواريخ التخفيض، لكن "Menu Card" لا يُظهرها.</p>
+
+  <h3>أنواع جاهزة (seed)</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>الاسم</th><th>Aspect Ratio</th><th>الحقول الظاهرة</th></tr></thead>
+    <tbody>
+      <tr><td><code>PRODUCT_PROMO</code></td><td>منشور منتج</td><td>1:1</td><td>Announcement</td></tr>
+      <tr><td><code>SALE_BANNER</code></td><td>بنر تخفيض</td><td>1:1 أو 4:5</td><td>Discount % · Dates · Announcement</td></tr>
+      <tr><td><code>STORY</code></td><td>ستوري</td><td>9:16</td><td>Announcement · Platform</td></tr>
+      <tr><td><code>MENU_CARD</code></td><td>بطاقة قائمة</td><td>3:4</td><td>— (للمطاعم)</td></tr>
+      <tr><td><code>NEW_ARRIVAL</code></td><td>وصل حديثاً</td><td>1:1</td><td>Announcement · Platform</td></tr>
+      <tr><td><code>PRINT_POSTER</code></td><td>بوستر طباعة</td><td>3:4 · A3</td><td>— (DPI=300)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="muted small">تقدر تضيف أنواعاً خاصة بعلامتك. مثلاً لعيادة Clinica يفيد نوع جديد <code>BEFORE_AFTER</code>
+    مع aspect ratio 1:1 وفعّل عليه Feature Flag خاص.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>خريطة الصلاحيات</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>المجموعة</th><th>يرى</th><th>ينشئ/يعدّل</th></tr></thead>
+    <tbody>
+      <tr><td>OPUS Studio / Designer</td><td>Projects, Scenes, Templates</td><td>مشاريعه الخاصة + مشاريع قسمه</td></tr>
+      <tr><td>OPUS Studio / Manager</td><td>كل شيء + Configuration + Logs</td><td>كل شيء بما فيه العلامات والخطوط وأنواع التصاميم</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-ok">
+    <svg class="icon"><use href="#i-check"/></svg>
+    <div>الترتيب المثالي للإعداد الأولي: <strong>1) الخطوط معبّاة مسبقاً (15 خط جاهز)</strong> → <strong>2) عرّف أنواع التصاميم</strong>
+      → <strong>3) أنشئ العلامات</strong> وارفقها بالخط الافتراضي ونوع التصميم الافتراضي.</div>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="00-brief.html">← الموجز</a>
+    <a class="pager-link" href="02-projects.html">الفصل التالي: مشاريع التصميم →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 2 · ضبط العلامات (Admin)</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

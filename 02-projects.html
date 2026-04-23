@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاريع التصميم — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 3 · مشاريع التصميم</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / مشاريع التصميم</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 3 · للمصمم</div>
+  <h1>مشاريع التصميم (Design Projects)</h1>
+  <p class="muted" style="font-size:17px;">المشروع هو وحدة العمل الأساسية في الاستوديو. يجمع البرف والعلامة ونوع التصميم والمشاهد.
+    هذا الفصل يشرح شلون تفتح مشروعاً، شلون تكتب برفاً ذكياً يفهمه Gemini، ودورة الحياة من <em>Briefing</em> حتى <em>Published</em>.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-edit"/></svg></span>1) فتح مشروع جديد</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Design Projects
+    <span class="sep">›</span>New
+  </div>
+
+  <p>ستظهر لك استمارة (Form) تحوي حقولاً رئيسية وصفحة تبويب "Sources" (الجسر مع الجلسات — مفصّل في الفصل التالي).</p>
+
+  <h3>الحقول الأساسية</h3>
+  <ol class="steps">
+    <li><strong>Project Name:</strong> اسم وصفي للمشروع. نصيحة: ابدأ بالمناسبة والعلامة، مثلاً
+      <em>"تخفيضات الجمعة البيضاء — NAVA — أحزمة"</em>.</li>
+    <li><strong>Brand:</strong> اختر العلامة (NAVA, SportMore, InOff, Clinica, BLO). لا يمكنك المتابعة بدونها.</li>
+    <li><strong>Design Type:</strong> اختياري بالبداية — Gemini يقترحه من البرف. لو تعرف مسبقاً اختره (Product Promo, Sale Banner...).</li>
+    <li><strong>Budget Tier:</strong> <code>Economy</code> (أرخص · Gemini Flash) ·
+      <code>Balanced</code> (الافتراضي) ·
+      <code>Premium</code> (Gemini Pro أو OpenAI High).</li>
+    <li><strong>Aspect Ratio:</strong> يملأ تلقائياً من نوع التصميم (مثلاً 1:1 للمنشور، 9:16 للستوري). تكدر تعدّله.</li>
+    <li><strong>Brief:</strong> اكتب بالعربي أو الإنجليزي ما تريد تصميمه. كلما كان البرف واضحاً، كلما Gemini فهم أدق.</li>
+  </ol>
+
+  <h3>كتابة Brief احترافي (الأسلوب الذي يفهمه Gemini)</h3>
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div><strong>القالب المقترح:</strong> [المنصة] [المناسبة] [المنتج] [نسبة الخصم] [التواريخ] [أسلوب بصري].</div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">أمثلة برف من الواقع</div>
+    <ul>
+      <li><strong>جيد:</strong> "بوستر إنستغرام لتخفيض 30% على أحزمة Guard الجلدية — من 25 إلى 28 نيسان — خلفية فاخرة سوداء والنص ذهبي."
+         Gemini يفهم: platform=instagram · discount=30 · dates مملوءة · design_type_code=SALE_BANNER · aspect=1:1.</li>
+      <li><strong>غير كافٍ:</strong> "بوستر أحزمة". Gemini سيخمّن ويقع الاستوديو على Balanced + SALE_BANNER بشكل عام — النتيجة ليست سيئة لكنها غير موجّهة.</li>
+      <li><strong>ممتاز:</strong> "ستوري TikTok 9:16 لتراكسوت Zegna الرجالي الجديد — من دون خصم — أسلوب cinematic بإضاءة دراماتيكية."
+         Gemini: platform=tiktok · aspect=9:16 · design_type_code=NEW_ARRIVAL.</li>
+    </ul>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) الأزرار في أعلى الاستمارة</h2>
+  <p>بعد الحفظ الأول، تظهر في الـ header عدة أزرار:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الزر</th><th>ماذا يفعل</th><th>متى يظهر</th></tr></thead>
+    <tbody>
+      <tr><td><code>Parse Brief</code></td><td>يرسل البرف إلى Gemini ويستخرج منه الحقول (نوع التصميم، النسبة، المنصة…)</td><td>دائماً بعد حفظ البرف</td></tr>
+      <tr><td><code>Auto Compose Scene</code> <span class="chip accent">Wave 2</span></td><td>يبني مشهداً كاملاً بـ 5 طبقات <code>[auto]</code> (خلفية + عنوان + سطر فرعي + لوقو + CTA) + صورة hero بـ AI. يمسح الطبقات [auto] القديمة قبل البناء</td><td>دائماً (ترتيب primary في الهيدر)</td></tr>
+      <tr><td><code>Add Source</code> <span class="chip accent">Wave 2</span></td><td>يفتح Source Wizard الموحّد (Session / Upload / URL / AI Generate)</td><td>دائماً</td></tr>
+      <tr><td><code>Open Canvas</code></td><td>يفتح المشهد الرئيسي للتعديل</td><td>دائماً</td></tr>
+      <tr><td><code>Pick Session Image</code></td><td>يفتح نافذة اختيار الصور من جلسات OPUS (مختصر لـ Session-only داخل Source Wizard)</td><td>لمن تربط جلسة واحدة على الأقل (الفصل 4)</td></tr>
+      <tr><td><code>Apply Product Text</code></td><td>ينسخ اسم المنتج ووصفه إلى طبقات Headline و Body</td><td>لمن تربط منتجاً على الأقل</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>طريقة Auto Compose Scene (الأسرع)</h2>
+  <p>بعد ما تكتب البريف وتربط براند:</p>
+  <ol class="steps">
+    <li>اضغط <code>Parse Brief</code> لاستخراج الخصم/المنصة من النص.</li>
+    <li>اضغط <code>Auto Compose Scene</code> (زر برتقالي primary في الهيدر).</li>
+    <li>الاستوديو بينظّف أي طبقات <code>[auto]</code> قديمة ثم يبني:
+      <ul>
+        <li>Background shape (خلفية ملوّنة من brand.primary_color).</li>
+        <li>Headline يدمج الخصم + نص الإعلان (مثلاً: <em>خصم 30% – عروض الجمعة البيضاء</em>).</li>
+        <li>Subheadline من brand.tagline (إن وجد).</li>
+        <li>Logo من brand.logo_primary (إن وجد).</li>
+        <li>CTA حسب المنصة (Shop Now لـ Instagram، اطلبوا الآن لـ WhatsApp…).</li>
+        <li>صورة Hero مولّدة AI من برومبت يبنى من براند DNA (لون + خط + بريف) — يُجرّب OpenAI أولاً (إن مفعّل) ثم Gemini.</li>
+      </ul>
+    </li>
+    <li>حالة المشروع تتحول إلى <code>Designing</code> تلقائيًا، ويُكتب لوق في chatter.</li>
+    <li>افتح اللوحة (Open Canvas) وعدل النصوص والصور بحسب حاجتك.</li>
+  </ol>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>الطبقات المبنية يكون اسمها مسبوقاً بـ <code>[auto]</code> لتمييزها. تقدر تحذف أي منها بعد البناء. لو ضغطت Auto Compose مرة ثانية، كل الطبقات [auto] راح تُحذف وتُبنى من جديد — لكن أي طبقات أضفتها يدوياً تبقى محفوظة.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) دورة حياة المشروع (State)</h2>
+  <div class="flow">
+    <div class="flow-node">Briefing</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Designing</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node warn">In Review</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node ok">Approved</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node ok">Published</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node gray">Archived</div>
+  </div>
+
+  <ul>
+    <li><strong>Briefing:</strong> الحالة الأولى عند الإنشاء. البرف مكتوب لكن لم يُحلَّل بعد.</li>
+    <li><strong>Designing:</strong> تلقائياً بعد Parse Brief. المصمم يفتح اللوحة ويبدأ العمل.</li>
+    <li><strong>In Review:</strong> المصمم يضعها هنا عند الانتهاء ليراجعها المسؤول.</li>
+    <li><strong>Approved:</strong> المسؤول يعتمد. يمكن التصدير.</li>
+    <li><strong>Published:</strong> تم التصدير والنشر فعلياً.</li>
+    <li><strong>Archived:</strong> نهاية العمر — يختفي من الكانبان الافتراضي لكن يبقى للأرشيف.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>4) عرض الكانبان (Kanban View)</h2>
+  <p>الشاشة الرئيسية لـ Design Projects هي <strong>Kanban</strong> مجموعة حسب <em>State</em>. كل كارت يظهر:</p>
+  <ul>
+    <li>اسم المشروع.</li>
+    <li>شارة (badge) بالـ aspect ratio — 1:1, 9:16, 4:5.</li>
+    <li>العلامة ونوع التصميم.</li>
+    <li>عدد المشاهد.</li>
+    <li>عدد الصور المصدرية المربوطة.</li>
+    <li>الكلفة الإجمالية بالدولار (مجموع طلبات AI).</li>
+  </ul>
+
+  <p>لو تريد جدول بدل كانبان، اضغط أيقونة List في أعلى الصفحة.</p>
+
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div><strong>تنبيه كلفة:</strong> كل ضغطة على Parse Brief تُرسل طلباً إلى Gemini وتكلّف جزءاً يسيراً من السنت.
+      في Balanced: ~0.002$ للبرف الواحد. لا تُعيد التحليل لكل حفظ — عدّل الحقول يدوياً.</div>
+  </div>
+
+  <h3>مثال مباشر من قاعدة nava_db</h3>
+  <div class="scenario">
+    <div class="scenario-label">مشروع مقترح على NAVA</div>
+    <strong>الاسم:</strong> "حملة الأحزمة الجلدية — نيسان 2026"<br>
+    <strong>Brand:</strong> NAVA<br>
+    <strong>Design Type:</strong> Product Promo<br>
+    <strong>Budget:</strong> Balanced<br>
+    <strong>Brief:</strong> "منشور إنستغرام بمقاس 1:1 لحزام Guard Pebbled Leather الأسود الفاخر للرجال. الأسلوب: خلفية رخامية فاخرة،
+    إضاءة طبيعية، النص بالعربية 'كلاسيك لا يتكرر' بخط Cairo Bold ذهبي."<br>
+    <strong>الجلسات المصدرية المربوطة:</strong> OPUS: Guard Belt K.137.G.01 (id=365, 3 صور معتمدة).
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="01-brands-config.html">← ضبط العلامات</a>
+    <a class="pager-link" href="03-sessions-bridge.html">الفصل التالي: الجسر مع الجلسات →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 3 · مشاريع التصميم</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

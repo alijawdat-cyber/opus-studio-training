@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محركات الذكاء الاصطناعي — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 6 · محركات AI · محدّث لإصدار OPUS v9.1</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / محركات الذكاء الاصطناعي</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 6 · للمصمم + للمسؤول · محدّث 2026-04-23</div>
+  <h1>محركات الذكاء الاصطناعي (AI Engines)</h1>
+  <p class="muted" style="font-size:17px;">
+    الاستوديو يعتمد على موديول <code>opus</code> الأساسي (إصدار <strong>19.0.9.1.0</strong>) لكل ما يخص الذكاء الاصطناعي. من اليوم صار عندك
+    ثلاث محركات حقيقية: <strong>Google Gemini (Nano Banana 2)</strong> افتراضياً، <strong>BFL FLUX</strong> للأشكال التجريدية،
+    و<strong>OpenAI gpt-image-2</strong> الجديد لتحرير الصور متعدد الجولات ودعم النصوص العربية داخل الصورة. الاختيار يصير من حقل
+    <code>ai_provider</code> داخل الجلسة (<em>OPUS › Sessions › افتح جلسة</em>).
+  </p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-sparkles"/></svg></span>المحركات الثلاثة بنظرة واحدة</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>المحرك</th><th>الكود الداخلي</th><th>الاستخدام الأنسب</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Google Gemini</strong> (Nano Banana 2)</td><td><code>gemini-3.1-flash-image-preview</code></td><td>التوليد السريع العام · أسلوب واقعي/تجاري · مرجع صورة واحدة</td><td class="pos">مفعّل افتراضياً</td></tr>
+      <tr><td><strong>BFL FLUX</strong></td><td><code>flux-2-pro-preview</code> · <code>flux-2-klein-9b-preview</code></td><td>أشكال تجريدية · خلفيات فنية · تراكيب غير واقعية</td><td>اختياري (مفتاح BFL)</td></tr>
+      <tr><td><strong>OpenAI gpt-image-2</strong> <span class="chip accent">جديد v9.1</span></td><td><code>gpt-image-2</code></td><td>نصوص عربية داخل الصورة · تحرير متعدد الجولات · تركيب حتى 16 مرجعاً</td><td class="pos">مفعّل بعد تفعيل المفتاح</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>اختيار المحرك يصير يدوياً على مستوى الجلسة: افتح الجلسة، حقل <strong>AI Provider</strong> (google/bfl/openai).
+      Studio يقرأ هاي القيمة لمن تشتغل طبقة AI Image مربوطة بجلسة.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>1) Google Gemini — الافتراضي</h2>
+  <p>ما يحتاج تفعيل زايد — المفتاح موجود من البداية في <code>opus.google_api_key</code>. يشتغل في مكانين:</p>
+  <ul>
+    <li><strong>تحليل البرف (Parse Brief):</strong> Studio يبعث النص لـ Gemini بوضع JSON ويستخرج design_type_code · aspect_ratio · discount_percentage · platform · announcement_text. لو فشل → fallback Regex داخلي.</li>
+    <li><strong>توليد الصور:</strong> زر <code>Generate</code> على طبقة AI Image يستدعي <code>google_ai_service.generate_image()</code> مباشرة.</li>
+  </ul>
+
+  <div class="scenario">
+    <div class="scenario-label">مثال Prompt ناجح</div>
+    <strong>البرومبت:</strong> "luxury leather belt on marble background, dramatic lighting, pebbled black leather, gold buckle, cinematic, 4K"<br>
+    <strong>النموذج:</strong> Nano Banana 2 · <strong>Aspect:</strong> 1:1 · <strong>الوقت:</strong> ~3 ثواني · <strong>الكلفة:</strong> ~0.004$.
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) BFL FLUX — للأشكال التجريدية</h2>
+  <p>مناسب للخلفيات الفنية، الأشكال الهندسية، والأنماط الزخرفية. المفتاح في <code>opus.bfl_api_key</code>.</p>
+  <div class="menu-path">
+    <strong>التفعيل:</strong>
+    <span class="sep">›</span>Settings
+    <span class="sep">›</span>OPUS
+    <span class="sep">›</span>BFL API
+    <span class="sep">›</span>حط المفتاح واختر الموديل
+  </div>
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>قيمة <code>safety_tolerance</code> يجب أن تبقى ≤5. القيمة 6 تعيد HTTP 403 "requires authorization". الافتراضي 2.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) OpenAI gpt-image-2 — الإضافة الكبيرة في v9.1</h2>
+  <p>
+    هذا المحرك انضاف بإصدار OPUS <code>19.0.9.1.0</code> بتاريخ 2026-04-23. يتميّز بشيئين أساسيين:
+    <strong>فهم النصوص العربية داخل الصورة</strong>، و<strong>التحرير متعدد الجولات</strong> (multi-turn) عبر Responses API
+    مع <code>previous_response_id</code> — يعني تقدر ترجع لنفس الصورة وتعدّلها بسلسلة بروبمتات متصلة بدون ما تخسر السياق.
+  </p>
+
+  <h3>الحقول الجديدة على الجلسة (opus.session)</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>القيم</th><th>الافتراضي</th><th>الشرح</th></tr></thead>
+    <tbody>
+      <tr><td><code>ai_provider</code></td><td>google · bfl · <strong>openai</strong></td><td>google</td><td>المزوّد المختار للجلسة. <em>openai</em> خيار حصري جديد.</td></tr>
+      <tr><td><code>ai_openai_quality</code></td><td>low · medium · high</td><td>medium</td><td>مستوى جودة التوليد. high يناسب بوستر نهائي جاهز للطباعة.</td></tr>
+      <tr><td><code>ai_openai_background</code></td><td>opaque · auto</td><td>opaque</td><td>auto يسمح لـ gpt-image-2 بإخراج خلفية شفافة PNG لمن النتيجة cutout.</td></tr>
+      <tr><td><code>ai_openai_variations</code></td><td>1 · 2 · 3 · 4</td><td>1</td><td>عدد البدائل المولّدة من نفس البرومبت بضغطة واحدة.</td></tr>
+      <tr><td><code>ai_openai_output_format</code></td><td>png · jpeg · webp</td><td>png</td><td>صيغة الإخراج النهائية.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>زر جديد: Edit with OpenAI</h3>
+  <p>
+    افتح أي صورة <code>opus.image</code> حالتها غير <em>distributed</em> — بتلقى زر أحمر/أخضر بالعنوان <strong>Edit with OpenAI</strong>
+    (يظهر فقط لمن <code>ai_provider=openai</code> على الجلسة الأم). يفتح ويزرد <code>opus.image.edit.wizard</code> يحتوي:
+  </p>
+  <ul>
+    <li><strong>Edit Prompt</strong> — النص المطلوب (إلزامي).</li>
+    <li><strong>Mask</strong> — قناع اختياري PNG يحدّد المنطقة المطلوب تعديلها فقط (inpainting).</li>
+    <li><strong>Quality</strong> — يرث من الجلسة ويمكن تعديله.</li>
+    <li><strong>Save Mode</strong> — new (نسخة جديدة) · replace (يكتب فوق الحالية) · both (يحفظ الاثنين).</li>
+    <li><strong>Chain Context</strong> — لو مفعّل، يبعث <code>previous_response_id</code> للمحادثة الـAPI السابقة، فـgpt-image-2 يتذكر التعديلات القديمة.</li>
+  </ul>
+
+  <div class="scenario">
+    <div class="scenario-label">سيناريو multi-turn حقيقي</div>
+    الجولة 1: بوستر حزام Guard على خلفية رخامية.<br>
+    الجولة 2: (Chain Context=مفعّل) — "خلّي الرخامي أغمق واضف لمعة ذهبية على الإبزيم فقط". النتيجة: نفس البوستر بنفس تركيب الحزام لكن تغيّرت الإضاءة والخلفية دون ما تتغير هوية المنتج.<br>
+    الجولة 3: "أضف عنوان عربي: <em>فخامة الجلد الطبيعي</em> في الأعلى" — gpt-image-2 يكتب العربي بدقة بدون تشويه.
+  </div>
+
+  <h3>تركيب Multi-Reference حتى 16 صورة</h3>
+  <p>
+    عند الاستدعاء من Studio لطبقة AI Image مربوطة بجلسة <code>ai_provider=openai</code>، Studio يمرّر كل صور المصدر المعتمدة
+    للمحرك كمراجع. السقف الأعلى محدّد بإعداد <code>opus.max_source_images_openai</code> (افتراضي <strong>16</strong>).
+  </p>
+
+  <h3>التتبع اليومي للاستخدام</h3>
+  <p>
+    موديل جديد <code>opus.openai.usage</code> يسجّل لكل يوم: التاريخ، عدد الطلبات، عدد الـtokens، والكلفة التقديرية بالدولار.
+    لو تعدّى الحد اليومي (<code>opus_openai_daily_limit</code> افتراضي 100 صورة) — Studio يرجع خطأ واضح بدون ما يرسل الطلب.
+  </p>
+  <div class="menu-path">
+    <strong>المعاينة:</strong>
+    <span class="sep">›</span>OPUS
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>OpenAI Daily Usage
+  </div>
+
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>
+      <strong>متطلب إلزامي:</strong> <code>gpt-image-2</code> يتطلّب <em>Organization Verification</em> من OpenAI
+      (وثيقة هوية + سيلفي Persona). بدون التوثيق يرجع HTTP 403 "requires organization verification".
+      التحقّق يتم مرة واحدة من لوحة OpenAI للمنظمة.
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>الكلفة التقديرية (تسعير OpenAI الرسمي)</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>المحرك</th><th>الجودة/الحجم</th><th>التقدير للصورة</th></tr></thead>
+    <tbody>
+      <tr><td>Gemini Nano Banana 2</td><td>2K</td><td class="num">~0.004$</td></tr>
+      <tr><td>Gemini Pro Image</td><td>2K</td><td class="num">~0.015$</td></tr>
+      <tr><td>BFL FLUX Pro</td><td>1024×1024</td><td class="num">~0.05$</td></tr>
+      <tr><td>OpenAI gpt-image-2</td><td>low</td><td class="num">~0.006$</td></tr>
+      <tr><td>OpenAI gpt-image-2</td><td>medium (افتراضي)</td><td class="num">~0.053$</td></tr>
+      <tr><td>OpenAI gpt-image-2</td><td>high</td><td class="num">~0.21$</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">الأرقام تقديرية حسب تسعير OpenAI الرسمي لـ gpt-image-2 بتاريخ النشر. راجع <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener">platform.openai.com/docs/pricing</a>.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>أخطاء شائعة وحلولها</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الخطأ</th><th>السبب</th><th>الحل</th></tr></thead>
+    <tbody>
+      <tr><td>HTTP 403 "requires organization verification"</td><td>منظمة OpenAI غير موثّقة</td><td>وثّق المنظمة من لوحة OpenAI</td></tr>
+      <tr><td>HTTP 403 "requires authorization" على FLUX</td><td><code>safety_tolerance &gt; 5</code></td><td>خفّض القيمة إلى 2-5</td></tr>
+      <tr><td>Studio يرجع "Daily OpenAI limit reached"</td><td>تجاوز <code>opus_openai_daily_limit</code></td><td>ارفع الحد من الإعدادات أو انتظر لليوم التالي</td></tr>
+      <tr><td>Edit with OpenAI زر مخفي</td><td>الجلسة غير <code>ai_provider=openai</code> أو الصورة <em>distributed</em></td><td>بدّل المزوّد أو فتح صورة غير موزّعة</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="04-scenes-layers.html">← المشاهد والطبقات</a>
+    <a class="pager-link" href="06-templates.html">الفصل التالي: القوالب →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 6 · محركات الذكاء الاصطناعي</span>
+    <span>OPUS v9.1 · OPUS Studio v19.0.3 · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio — محدّث لـ OPUS v9.1 — 2026-04-23</div>
+</body>
+</html>

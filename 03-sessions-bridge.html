@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجسر مع الجلسات — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 4 · الجسر مع جلسات OPUS</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / الجسر مع الجلسات</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 4 · الميزة الأساسية + Source Wizard (Wave 2)</div>
+  <h1>الجسر مع جلسات OPUS و Source Wizard الموحّد</h1>
+  <p class="muted" style="font-size:17px;">
+    هذا هو الفصل الأهم. الاستوديو لا يطلب منك تنزيل الصور وإعادة رفعها — هو يتصل مباشرة بجلسات OPUS الأصلية،
+    يقرأ الصور <strong>المعتمدة</strong> (state = approved)، ويعطيك زر ضغطة واحدة لإسقاطها على المشهد.
+    في v19.0.3 أضيف <strong>Source Wizard</strong> الموحّد: يجمع 4 مصادر (Session / Upload / URL / AI Generate) في نافذة واحدة.
+  </p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-link"/></svg></span>Source Wizard — 4 مصادر في ويزرد واحد</h2>
+  <p>من هيدر المشروع اضغط <code>Add Source</code> فتفتح نافذة <strong>OPUS Studio Source Wizard</strong>. اختر ـ <code>source_kind</code>:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>النوع</th><th>الوصف</th><th>الحقول</th></tr></thead>
+    <tbody>
+      <tr><td><code>Session</code></td><td>سحب صورة معتمدة من جلسات OPUS المربوطة</td><td>Session + Image</td></tr>
+      <tr><td><code>Upload</code></td><td>رفع ملف من جهازك مباشرة</td><td>Upload File</td></tr>
+      <tr><td><code>URL</code></td><td>جلب صورة من الإنترنت — الويزرد يتحقق من <code>content-type</code> (صورة فقط) وسقف 12MB</td><td>Image URL</td></tr>
+      <tr><td><code>Generate</code></td><td>توليد صورة بـ AI — يُفضل OpenAI gpt-image-2 (إن مفعّل) ويرجع إلى Gemini Nano Banana</td><td>Prompt + Aspect</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-link"/></svg></span>كيف يعمل الجسر؟</h2>
+  <div class="flow">
+    <div class="flow-node">Project</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">ربط جلسة OPUS</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node ok">Studio يحسب تلقائياً الصور المعتمدة</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Pick Session Image</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node ok">Layer مع Source Image</div>
+  </div>
+
+  <p>الجسر يعمل على مستويين:</p>
+  <ul>
+    <li><strong>على مستوى المشروع:</strong> حقول جديدة <code>source_session_ids</code> و <code>source_product_tmpl_ids</code>. حقل محسوب
+        <code>available_source_image_ids</code> يعرض كل الصور المعتمدة من الجلسات المربوطة.</li>
+    <li><strong>على مستوى الطبقة:</strong> حقل جديد <code>source_image_id</code>. لمن تختار صورة من هنا، الاستوديو ينسخ
+        <code>image_original</code> (النسخة الأصلية بدون ضغط) إلى <code>image_data</code> تلقائياً.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>1) ربط جلسة OPUS بمشروع</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Design Projects
+    <span class="sep">›</span>افتح مشروعك
+    <span class="sep">›</span>تبويب Sources
+  </div>
+
+  <ol class="steps">
+    <li><strong>في تبويب Sources</strong> ستجد قسمين: <em>Linked Sessions</em> و <em>Linked Products</em>.</li>
+    <li><strong>انقر حقل Linked Sessions</strong> — ستظهر قائمة الجلسات المتاحة. الفلتر الافتراضي يعرض فقط الجلسات بحالة
+        <code>studio</code> أو <code>completed</code> (التي انتهى فيها التصوير).</li>
+    <li><strong>اختر الجلسة/الجلسات.</strong> بمجرد الاختيار، حقل <em>Available Source Images</em> يتحدّث تلقائياً ويعرض كل الصور المعتمدة.</li>
+    <li><strong>المنتجات تُربط تلقائياً:</strong> Onchange يقرأ <code>session.product_tmpl_id</code> ويضيفه إلى Linked Products بدون تدخل منك.</li>
+    <li><strong>احفظ</strong> ليصبح الزران "Pick Session Image" و "Apply Product Text" مرئيَّين.</li>
+  </ol>
+
+  <div class="scenario">
+    <div class="scenario-label">مثال من nava_db (فعلي)</div>
+    مشروع حزام Guard الجلدي. في Linked Sessions أضف:
+    <ul class="mb-0">
+      <li>Session #365 · "OPUS: Guard Belt K.137.G.01" · 3 صور معتمدة (Full Front, Logo Detail, Fabric Detail).</li>
+      <li>Session #366 · "OPUS: حزام جارد جلد محبب رجالي" · 3 صور معتمدة.</li>
+    </ul>
+    المجموع: 6 صور تظهر الآن في كانبان المشروع. حقل <em>Source Image Count</em> يعرض: <strong>6</strong>. المنتج
+    <em>Guard Pebbled Leather Belt Men</em> أُضيف تلقائياً إلى Linked Products.
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) زر "Pick Session Image"</h2>
+  <p>في أعلى الاستمارة، بعد ربط جلسة واحدة على الأقل، يظهر زر <code>Pick Session Image</code>. اضغطه:</p>
+  <ol class="steps">
+    <li>تفتح نافذة (Wizard) اسمها <strong>OPUS Studio Image Picker</strong>.</li>
+    <li>تظهر <strong>كانبان من الصور المعتمدة</strong> مع Thumbnail واسم اللقطة (Full Front, Logo Detail...) والجلسة التي أتت منها.</li>
+    <li>اختر <strong>Target Scene</strong> (المشهد الهدف — الافتراضي الرئيسي).</li>
+    <li>اختر <strong>Drop As:</strong> نوع الطبقة المستهدفة —
+      <code>Background</code> (خلفية),
+      <code>Image Layer</code> (طبقة صورة عادية), أو
+      <code>Cutout</code> (صورة مقصوصة بخلفية شفافة).</li>
+    <li>اختر صورة واحدة أو عدة صور (Multi-select).</li>
+    <li>اضغط <strong>Add to Scene</strong>.</li>
+    <li>الاستوديو ينشئ طبقة لكل صورة، يحدّد z-index تلقائياً (أعلى الطبقات الموجودة + 10)، وينسخ Image Original مباشرة
+      من <code>opus.image</code> بدون إعادة ضغط.</li>
+  </ol>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>لماذا Image Original وليس Image العادي؟ لأن Odoo يضغط الـ <code>fields.Image</code> تلقائياً إلى 1920px.
+      الجلسات OPUS تستخدم <code>fields.Binary(attachment=False)</code> لحفظ النسخة الأصلية بكامل دقّتها (عادة 4K).
+      الاستوديو يستفيد من هذا للحصول على أفضل جودة ممكنة.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) زر "Apply Product Text"</h2>
+  <p>يقرأ المنتج المربوط ويصنع/يحدّث طبقتين نصيّتين:</p>
+  <ul>
+    <li><strong>Headline:</strong> من <code>product.name</code> — يعرض عادة بخط كبير بارز.</li>
+    <li><strong>Body:</strong> من <code>product.description_sale</code>. لو فارغ، يُستخدم <code>product.description</code>.</li>
+  </ul>
+
+  <div class="scenario">
+    <div class="scenario-label">تطبيق على سبورت مور</div>
+    المشروع مرتبط بمنتج <em>Adidas Knit Mock Neck Sweatshirt Women</em> (من جلسة #380).
+    اضغط Apply Product Text:
+    <ul class="mb-0">
+      <li>Headline = "Adidas Knit Mock Neck Sweatshirt Women".</li>
+      <li>Body = وصف البيع كما هو في قاعدة بيانات sportmore_db.</li>
+    </ul>
+    تكدر تعدّل على النصّين يدوياً بعدين، أو تضغط الزر مرة ثانية لإعادة المزامنة.
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>4) تحديث الطبقة من مصدرها</h2>
+  <p>أحياناً المصوّر يحدّث صورة جلسة (يعيد التحرير). تعال الاستوديو وافتح الطبقة المعنية:</p>
+  <ul>
+    <li>في صفحة الطبقة يظهر قسم <strong>Source</strong> يحوي: Source Image (M2O للـ opus.image) + Source Session + Source Shot (كلها readonly إلا الأول).</li>
+    <li>لو الصورة المصدرية تغيّرت ولم يتحدّث النسخ، استخدم زر <code>Pull From Source</code> (متاح على الطبقة).</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-alert"/></svg></span>أخطاء شائعة وحلّها</h2>
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>
+      <ul class="mb-0">
+        <li><strong>"Link at least one OPUS session to this project before picking images."</strong> — ربطت جلسات بس ما حفظت بعد. احفظ أولاً ثم اضغط الزر.</li>
+        <li><strong>Available Source Images = 0:</strong> الجلسات المربوطة ما بها صور بحالة approved. افتح الجلسة الأصلية في OPUS واعتمد صورها أولاً.</li>
+        <li><strong>الصور تظهر ضبابية في الـ thumbnail:</strong> هذا طبيعي — thumbnail مقاسه 1024×1024 فقط. عند الإسقاط، النسخة الأصلية تُستخدم.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>خلاصة المصطلحات في الجسر</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>النموذج</th><th>نوع العلاقة</th><th>الملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td><code>source_session_ids</code></td><td>opus.studio.project</td><td>M2M على opus.session</td><td>دومين state in (studio, completed)</td></tr>
+      <tr><td><code>source_product_tmpl_ids</code></td><td>opus.studio.project</td><td>M2M على product.template</td><td>onchange يملؤها من الجلسات</td></tr>
+      <tr><td><code>available_source_image_ids</code></td><td>opus.studio.project</td><td>Compute M2M</td><td>filter state='approved'</td></tr>
+      <tr><td><code>source_image_id</code></td><td>opus.studio.layer</td><td>M2O على opus.image</td><td>onchange ينسخ image_original → image_data</td></tr>
+      <tr><td><code>source_session_id</code></td><td>opus.studio.layer</td><td>Related readonly</td><td>from source_image_id.session_id</td></tr>
+      <tr><td><code>source_shot_name</code></td><td>opus.studio.layer</td><td>Related Char</td><td>اسم اللقطة (Full Front, Logo Detail…)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="02-projects.html">← مشاريع التصميم</a>
+    <a class="pager-link" href="04-scenes-layers.html">الفصل التالي: المشاهد والطبقات →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 4 · الجسر مع الجلسات</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموجز — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio v19.0.3 · الفصل 1 · الموجز</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / الموجز</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 1 · للمسؤولين والمستخدمين</div>
+  <h1>الموجز — ما هو OPUS Studio؟</h1>
+  <p class="muted" style="font-size:17px;">
+    OPUS Studio محرّك تصميم مدمج داخل تطبيق OPUS. فكرته بسيطة: بدل ما تفتح برنامج تصميم خارجي وتنزّل الصور
+    يدوياً وتكتب النصوص من جديد، الاستوديو يسحب <strong>الصور المعتمدة من جلسات OPUS</strong> مباشرة،
+    ويستخدم <strong>نفس مفاتيح الذكاء الاصطناعي</strong> اللي عدك أصلاً (Gemini من Google)، ويبني مشاهد قابلة للتصدير
+    بكل المقاسات (إنستغرام، ستوري، فيسبوك، تيك توك، طباعة).
+  </p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-sparkles"/></svg></span>الجديد في v19.0.3 (Wave 2 Core)</h2>
+  <ul>
+    <li><strong>Auto Compose Scene:</strong> زر واحد في هيدر المشروع يبني 5 طبقات <code>[auto]</code> مرة وحدة: خلفية + عنوان (يدمج الخصم + الإعلان) + سطر فرعي + لوقو + CTA، مع صورة Hero مولّدة AI (OpenAI أو Gemini). تحول حالة المشروع إلى Designing وتلقائيًا تسجل في chatter.</li>
+    <li><strong>Source Wizard موحّد:</strong> بدل أزرار متفرقة للرفع والالتقاط، صار عندنا ويزرد واحد بـ 4 مصادر: Session · Upload · URL · AI Generate.</li>
+    <li><strong>OpenAI Deep Integration:</strong> تركيب حتى 16 صورة مرجعية في توليدة واحدة (compose_from_references) · <code>input_fidelity="high"</code> لدقة 1:1 للمنتج · توليد بدائل (variations n=1..4) · streaming مع partial_images=1..3.</li>
+    <li><strong>15 خط بوصف AI:</strong> كل خط الآن عنده <code>ai_description</code> ومثال جملة عربي/إنكليزي، وتحميل من Google Fonts CDN بدون رفع baytاري. حقول WOFF2/TTF صارت اختيارية.</li>
+    <li><strong>تطبيق مستقل:</strong> آيقونة SVG خاصة، يظهر في الشريط العلوي (ليس تحت OPUS). ترجمة عربية 100%.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-sparkles"/></svg></span>لماذا تم بناؤه؟</h2>
+  <ul>
+    <li><strong>التكرار قاتل.</strong> المصمم كان يفتح جلسة OPUS، ينزّل 3 صور، يفتح Photoshop، يضيف نصوص عربية، يحفظ،
+        ثم يبدأ من جديد لكل منصة. الاستوديو يوحّد كل ذلك داخل Odoo.</li>
+    <li><strong>ذكاء مع ضبط.</strong> Gemini يقرأ البرف المكتوب بالعربية ويقترح نوع التصميم والـ aspect ratio ونسبة الخصم
+        إن وُجدت. المصمم يصادق أو يعدّل.</li>
+    <li><strong>تكلفة مُراقبة.</strong> كل طلب AI يُسجَّل في <code>opus.studio.generation.log</code> مع السعر بالدولار.
+        المسؤول يعرف بالضبط كم صرف هذا الشهر.</li>
+    <li><strong>قوالب مشتركة.</strong> قالب واحد لتخفيضات رمضان يخدم كل العلامات (NAVA، SportMore، InOff، Clinica، BLO).</li>
+  </ul>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>الاستوديو <strong>ليس بديلاً</strong> عن Photoshop أو Illustrator للتصاميم الاحترافية المعقّدة. هو موجّه
+      لـ 80% من الحالات اليومية: بوستر تخفيض، منشور منتج جديد، ستوري إعلان، أو قالب قائمة طعام.
+      للتصاميم الخاصة جداً، الفريق يصدّر PNG من الاستوديو ويكمل خارجه.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>الدورة الكاملة في دقيقة (مع Auto Compose)</h2>
+  <div class="flow">
+    <div class="flow-node">Brief مكتوب</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Parse Brief (Gemini)</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node ok">Auto Compose Scene</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Source Wizard (اختياري)</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">تعديل سريع</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">تصدير PNG/JPEG</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node gray">نشر</div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-label">مثال حقيقي من nava_db</div>
+    موظف التسويق عنده 3 منتجات أحزمة جلد معتمدة (<strong>Guard Pebbled Leather Belt</strong>, <strong>Qamer Pebbled Leather Pin Buckle Belt</strong>,
+    و <strong>Qamer Braided Leather Belt</strong>) — كل واحد منها عنده جلسة OPUS اسمها <em>OPUS: Guard Belt K.137.G.01</em>
+    بحالة <code>completed</code> و 3 صور معتمدة. يفتح الاستوديو، ينشئ مشروع اسمه "تخفيضات الجمعة — أحزمة"،
+    يربط الجلسات الثلاث، يضغط Pick Session Image، يختار لقطة Full Front من كل واحدة، Gemini يقترح تصميم Instagram
+    مقاس 1:1، يضاف نص السعر والخصم، ثم يصدّر 3 صور 1080×1080 خلال أقل من دقيقتين.
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>موقع الاستوديو في المنيو</h2>
+  <div class="menu-path">
+    <strong>القائمة (v19.0.3):</strong>
+    <span class="sep">›</span><span>OPUS Studio</span> (تطبيق مستقل في الشريط العلوي)
+    <span class="sep">›</span><span>Design Projects / Scenes / Templates / Brands / Configuration</span>
+  </div>
+  <p class="muted small">ملاحظة: في الإصدارات السابقة (v19.0.2) كان الاستوديو قائمة فرعية تحت OPUS. من v19.0.3 صار تطبيقاً مستقلاً بأيقونة SVG خاصة، مع إخفاء القائمة الفرعية القديمة تحت OPUS.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-alert"/></svg></span>ما الذي لا يغطيه هذا الدليل</h2>
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>
+      <strong>ما هو خارج النطاق:</strong>
+      <ul class="mb-0">
+        <li>تركيب Odoo أو ترقية الإصدار — يُنفَّذ من فريق البنية التحتية.</li>
+        <li>جلسات OPUS الأصلية وتفاصيل BFL / Google AI Studio — مغطّاة في دليل OPUS.</li>
+        <li>النشر على Meta / TikTok — خارج النظام حالياً، المصمم يصدّر ثم ينشر يدوياً.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>قاموس المصطلحات</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>المصطلح</th><th>ماذا يعني</th></tr></thead>
+    <tbody>
+      <tr><td><code>Project</code> (مشروع)</td><td>وحدة العمل. يحوي Brief + مشهد أو أكثر + سجل توليد + علامة تجارية.</td></tr>
+      <tr><td><code>Scene</code> (مشهد)</td><td>اللوحة الواحدة (canvas). كل مشروع يكدر يكون عنده عدة مشاهد (ستوري، فيد، بوستر...).</td></tr>
+      <tr><td><code>Layer</code> (طبقة)</td><td>عنصر داخل المشهد: صورة، نص، شكل، لوغو، خلفية. مرتبة عمودياً بـ z-index.</td></tr>
+      <tr><td><code>Brand</code> (علامة)</td><td>هوية العلامة التجارية: الألوان، الخطوط، اللوغو، أنواع التصاميم المسموحة.</td></tr>
+      <tr><td><code>Design Type</code></td><td>نوع التصميم (Product Promo, Sale Banner, Menu Card...). يحدّد الحقول الظاهرة (خصم، تواريخ...).</td></tr>
+      <tr><td><code>Brief</code></td><td>نص حر تكتبه بالعربي أو الإنجليزي، Gemini يحلّله.</td></tr>
+      <tr><td><code>Budget Tier</code></td><td>Economy / Balanced / Premium — يقرّر أي محرك AI يُستخدم.</td></tr>
+      <tr><td><code>Nano Banana 2</code></td><td>الاسم الشعبي لـ <code>gemini-3.1-flash-image-preview</code> من Google — المحرك الافتراضي.</td></tr>
+      <tr><td><code>Source Image</code></td><td>صورة مسحوبة من جلسة OPUS (opus.image, state=approved).</td></tr>
+      <tr><td><code>Auto Compose</code></td><td>بناء آلي لـ 5 طبقات [auto] مرة وحدة من البريف + البراند.</td></tr>
+      <tr><td><code>Source Wizard</code></td><td>ويزرد موحّد: Session / Upload / URL / AI Generate.</td></tr>
+      <tr><td><code>input_fidelity</code></td><td>معامل OpenAI: قيمة <code>high</code> تحافظ على تفاصيل المنتج المرجعي 1:1.</td></tr>
+      <tr><td><code>Variations (n)</code></td><td>عدد البدائل المطلوبة من نفس البرومبت (1..4).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="index.html">← الرئيسية</a>
+    <a class="pager-link" href="01-brands-config.html">الفصل التالي: ضبط العلامات →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 1 · الموجز</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

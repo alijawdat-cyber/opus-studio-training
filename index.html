@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل OPUS Studio التعليمي — محدّث لـ OPUS v9.1</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio v19.0.3 + OPUS v9.1 · محدّث 2026-04-23</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio · دليل المستخدم</span></a>
+    <span class="crumbs">الصفحة الرئيسية</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">OPUS Studio v19.0.3 + OPUS v9.1 · نيسان 2026</div>
+    <h1>دليل OPUS Studio التعليمي</h1>
+    <p class="muted" style="font-size:17px; max-width:720px;">
+      الاستوديو محرّك التصميم الذكي داخل تطبيق OPUS. يسحب الصور المعتمدة من الجلسات، ويولّد بوسترات ومنشورات
+      جاهزة للنشر باستخدام ثلاث محركات ذكاء اصطناعي: <strong>Google Gemini (Nano Banana 2)</strong> افتراضياً،
+      <strong>BFL FLUX</strong> للأشكال التجريدية، و<strong>OpenAI gpt-image-2</strong> الجديد في
+      إصدار OPUS v9.1 للتحرير متعدد الجولات والنصوص العربية داخل الصورة. الدليل مشروح بلهجة بسيطة مع أمثلة
+      حقيقية من قواعد نافا وسبورت مور.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+      <span class="chip accent">9 فصول</span>
+      <span class="chip accent">تطبيق مستقل (Top‑Level App)</span>
+      <span class="chip accent">Nano Banana 2 افتراضياً</span>
+      <span class="chip accent">OpenAI gpt‑image‑2 (v9.1 جديد)</span>
+      <span class="chip accent">Multi-turn Edit Wizard</span>
+      <span class="chip">دعم RTL كامل</span>
+      <span class="chip">ترجمة عربية 100%</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>الجديد في OPUS v9.1 (نيسان 2026)</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">OpenAI gpt-image-2 — محرك ثالث</div>
+        <div class="card-desc muted">مزوّد جديد حصري (<code>ai_provider=openai</code>) · يفهم العربي داخل الصورة · يدعم حتى 16 صورة مرجعية بطلب واحد.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Edit with OpenAI — تحرير متعدد الجولات</div>
+        <div class="card-desc muted">زر جديد على <code>opus.image</code> يفتح ويزرد تعديل بخيارات new/replace/both مع سلسلة سياق (<code>previous_response_id</code>).</div>
+      </div>
+      <div class="card">
+        <div class="card-title">5 حقول جديدة على الجلسة</div>
+        <div class="card-desc muted">Quality (low/medium/high) · Background (opaque/auto) · Variations (1-4) · Output Format (png/jpeg/webp) + AI Provider.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">تتبّع يومي + حد Daily Limit</div>
+        <div class="card-desc muted">موديل <code>opus.openai.usage</code> يسجّل العدد والكلفة · سقف افتراضي 100 صورة/اليوم.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Settings Block موحّد</div>
+        <div class="card-desc muted">Settings › OPUS: ثلاث blocks (Google/BFL/OpenAI) مع زر Test Connection لكل منها.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Deployed على 10 قواعد</div>
+        <div class="card-desc muted">NAVA · SportMore · Clinica · BLO · InOff — DEV + PROD — إصدار 19.0.9.1.0 مؤكّد على الكل.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>من هو الدليل موجّه له؟</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">المسؤول (Admin / Manager)</div>
+        <div class="card-desc muted">يضبط العلامات والخطوط وأنواع التصاميم ومفاتيح الذكاء الاصطناعي ويراقب الكلفة. يقرأ الفصول من 1 إلى 9.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">المصمم / المستخدم العام (Designer)</div>
+        <div class="card-desc muted">يفتح مشاريع جديدة، يسحب صوراً من الجلسات، ويولّد تصاميم. يقرأ الفصول 2 · 3 · 4 · 5 · 6.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">المدقّق / المراجع (Reviewer)</div>
+        <div class="card-desc muted">يفحص السجل، الكلفة، وجودة المخرجات قبل النشر. يقرأ الفصول 1 · 6 · 7.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>الفصول بالترتيب</h2>
+    <div class="card-grid">
+      <a href="00-brief.html" class="card card-link">
+        <div class="card-title">1 · الموجز وما الجديد</div>
+        <div class="card-desc">ما هو OPUS Studio، كيف يندمج مع OPUS الأصلي، ولمن يفيد.</div>
+      </a>
+      <a href="01-brands-config.html" class="card card-link">
+        <div class="card-title">2 · ضبط العلامات والخطوط <span class="chip accent">Admin</span></div>
+        <div class="card-desc">إنشاء العلامات التجارية، تحميل الخطوط، وربط أنواع التصاميم بكل علامة.</div>
+      </a>
+      <a href="02-projects.html" class="card card-link">
+        <div class="card-title">3 · مشاريع التصميم</div>
+        <div class="card-desc">فتح مشروع، كتابة الـ Brief، تحليله، وضغطة <strong>Auto Compose Scene</strong> لبناء مشهد كامل آلياً.</div>
+      </a>
+      <a href="03-sessions-bridge.html" class="card card-link">
+        <div class="card-title">4 · الجسر مع الجلسات + Source Wizard <span class="chip accent">Wave 2</span></div>
+        <div class="card-desc">سحب الصور المعتمدة من جلسات OPUS أو رفع/URL/توليد AI — كلها من ويزرد واحد.</div>
+      </a>
+      <a href="04-scenes-layers.html" class="card card-link">
+        <div class="card-title">5 · المشاهد والطبقات</div>
+        <div class="card-desc">اللوحة (Canvas)، ترتيب الطبقات، النصوص، الأشكال، والأيقونات.</div>
+      </a>
+      <a href="05-ai-engines.html" class="card card-link">
+        <div class="card-title">6 · محركات الذكاء الاصطناعي <span class="chip accent">v9.1</span></div>
+        <div class="card-desc">Gemini · FLUX · OpenAI gpt‑image‑2 (جديد) مع 16 مرجعاً + variations + multi-turn edit.</div>
+      </a>
+      <a href="06-templates.html" class="card card-link">
+        <div class="card-title">7 · القوالب الجاهزة</div>
+        <div class="card-desc">استعمال القوالب، حفظ مشهدك كقالب، والمشاركة بين العلامات.</div>
+      </a>
+      <a href="07-generation-logs.html" class="card card-link">
+        <div class="card-title">8 · سجل التوليد والتصدير</div>
+        <div class="card-desc">تتبّع كل طلب AI، مراقبة الكلفة، تصدير PNG/JPEG/PDF.</div>
+      </a>
+      <a href="08-settings.html" class="card card-link">
+        <div class="card-title">9 · الإعدادات والمفاتيح <span class="chip accent">Admin</span></div>
+        <div class="card-desc">تفعيل المحركات، مفاتيح API، الميزانية الافتراضية، والصلاحيات.</div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>خريطة المنيو (كيف يظهر في الواجهة)</h2>
+    <div class="flow">
+      <div class="flow-node ok">OPUS Studio (Top‑Level App)</div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-node">Design Projects · Scenes · Templates · Brands</div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-node gray">Configuration (Admin)</div>
+    </div>
+    <p class="muted small">اعتباراً من v19.0.3 صار <strong>OPUS Studio</strong> تطبيقاً مستقلاً بأيقونة SVG خاصة في الشريط العلوي، بدلاً من قائمة فرعية تحت OPUS.
+    يبقى معتمداً على موديول opus (للجلسات ومفاتيح AI).</p>
+  </section>
+
+  <section>
+    <h2>أرقام من قواعد البيانات الحقيقية (2026-04-23)</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>المشروع</th><th>عدد جلسات OPUS</th><th>صور معتمدة متاحة</th><th>المحرك المفعّل</th></tr></thead>
+      <tbody>
+        <tr><td>NAVA (nava_db)</td><td class="num">241</td><td class="num pos">24 صورة</td><td>Gemini (google) + FLUX احتياط</td></tr>
+        <tr><td>SportMore (sportmore_db)</td><td class="num">254</td><td class="num pos">عشرات</td><td>Gemini (google)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small">هذه أرقام فعلية تُسحب مباشرة إلى Studio عبر الجسر — راجع الفصل 4.</p>
+  </section>
+
+  <div class="footer">
+    <span>OPUS Studio v19.0.3 + OPUS v9.1 · دليل داخلي</span>
+    <span>2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio — محدّث لـ OPUS v9.1 — 2026-04-23</div>
+</body>
+</html>

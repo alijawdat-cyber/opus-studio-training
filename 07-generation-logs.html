@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل التوليد والتصدير — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 8 · السجل والتصدير</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / السجل والتصدير</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 8 · للمسؤول + للمصمم</div>
+  <h1>سجل التوليد (Generation Log) والتصدير</h1>
+  <p class="muted" style="font-size:17px;">
+    كل طلب AI يُنفَّذ في الاستوديو يُسجَّل تلقائياً بالكامل: الـ Prompt، النموذج، الكلفة، العدد التوكنز (إن وُجد)،
+    وزمن التنفيذ. هذا يمكّن المسؤول من مراقبة الإنفاق ومعرفة أي مشاريع تستهلك أكثر.
+  </p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>الوصول إلى السجل</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>Generation Log
+  </div>
+
+  <p>السجل متاح فقط لمجموعة <strong>OPUS Studio / Manager</strong>. المصمم العادي يرى فقط سجلات مشاريعه من داخل المشروع نفسه (تبويب Generation History).</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>حقول السجل</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>الوصف</th></tr></thead>
+    <tbody>
+      <tr><td>Project</td><td>المشروع المرتبط</td></tr>
+      <tr><td>Scene</td><td>المشهد (إن كان الطلب على طبقة)</td></tr>
+      <tr><td>Operation</td><td>parse_brief · generate_image · generate_text · render_thumbnail</td></tr>
+      <tr><td>Engine</td><td>gemini / flux / openai</td></tr>
+      <tr><td>Model</td><td>النموذج المستخدم (مثلاً gemini-3.1-flash-image-preview)</td></tr>
+      <tr><td>Prompt</td><td>النص الذي أُرسل</td></tr>
+      <tr><td>Response Size</td><td>حجم الاستجابة (بايتات)</td></tr>
+      <tr><td>Duration (ms)</td><td>زمن التنفيذ</td></tr>
+      <tr><td>Cost (USD)</td><td>الكلفة التقديرية</td></tr>
+      <tr><td>Status</td><td>success / error / timeout</td></tr>
+      <tr><td>Error Message</td><td>تفاصيل الخطأ عند الفشل</td></tr>
+      <tr><td>User</td><td>من أطلق الطلب</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>عرض مجموع الكلفة</h2>
+  <p>على كل مشروع يوجد حقل محسوب <code>total_cost_usd</code> يجمع كل سجلات التوليد الخاصة بالمشروع.
+     يظهر في:</p>
+  <ul>
+    <li>Kanban Card — كـ badge في أسفل الكارت.</li>
+    <li>List View — عمود Total Cost.</li>
+    <li>Form View — في رأس الاستمارة.</li>
+  </ul>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>في القائمة الرئيسية للسجل، استخدم فلاتر السنة/الشهر وجمع Cost USD للحصول على إجمالي الإنفاق الشهري.
+      المسؤول يمراجع هذا أسبوعياً ليتأكد أن الميزانية ضمن الحد.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-download"/></svg></span>التصدير (Export)</h2>
+  <p>عند الانتهاء من المشهد وجعله Ready، يمكن تصديره بعدة صيغ:</p>
+  <ol class="steps">
+    <li>افتح المشهد.</li>
+    <li>في الـ header اضغط <strong>Export</strong>.</li>
+    <li>في الحوار:
+      <ul>
+        <li><strong>Format:</strong> PNG / JPEG / WebP / PDF.</li>
+        <li><strong>Quality (JPEG/WebP):</strong> 70–100 (الأعلى أجود وأثقل).</li>
+        <li><strong>Scale:</strong> 1x / 2x / 3x — لو اللوحة 1080×1080 و Scale=2x، الناتج 2160×2160.</li>
+        <li><strong>Include Watermark:</strong> علامة مائية اختيارية.</li>
+      </ul>
+    </li>
+    <li>اضغط <strong>Download</strong> — يُصدَّر الملف وتأخذ رابطاً للتنزيل الفوري.</li>
+  </ol>
+
+  <h3>أسماء الملفات التلقائية</h3>
+  <p>الاستوديو يولّد أسماء ملفات تلقائية بالشكل:</p>
+  <div class="mock">{BRAND_CODE}_{PROJECT_ID}_{SCENE_ID}_{ASPECT}_{TIMESTAMP}.{ext}</div>
+  <p>مثلاً: <code>NAVA_142_389_1x1_20260422_143012.png</code>.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>تصدير دُفعي (Batch Export)</h2>
+  <p>للمشاريع التي تحوي عدة مشاهد (نسخ لمقاسات مختلفة):</p>
+  <ol class="steps">
+    <li>من استمارة المشروع، اختر <strong>Export All Scenes</strong>.</li>
+    <li>اختر الصيغة والجودة.</li>
+    <li>تنزّل ZIP يحوي كل المشاهد دفعة واحدة.</li>
+  </ol>
+
+  <div class="scenario">
+    <div class="scenario-label">مثال سيناريو يومي</div>
+    مشروع <em>"إعلان افتتاح فرع كرادة — InOff"</em> فيه 4 مشاهد: 1:1 لفيد إنستغرام، 9:16 لستوري، 4:5 لتيك توك، 3:4 للطباعة A4.
+    Export All → ZIP يحوي 4 ملفات PNG جاهزة للنشر.
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-alert"/></svg></span>معالجة الأخطاء</h2>
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>
+      <ul class="mb-0">
+        <li><strong>Status = error + Error Message "Gemini quota exceeded":</strong> راجع حصة Google AI Studio.</li>
+        <li><strong>Status = timeout:</strong> الصورة كبيرة جداً. جرّب مقاساً أصغر أو Budget Tier أقل.</li>
+        <li><strong>Thumbnail state = Error:</strong> راجع Last Error على المشهد. غالباً طبقة فيها قيمة خارج الحد (مثلاً حجم صورة > canvas).</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="06-templates.html">← القوالب</a>
+    <a class="pager-link" href="08-settings.html">الفصل التالي: الإعدادات →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 8 · السجل والتصدير</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

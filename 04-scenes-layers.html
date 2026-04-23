@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشاهد والطبقات — OPUS Studio</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 5 · المشاهد والطبقات</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / المشاهد والطبقات</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 5 · للمصمم</div>
+  <h1>المشاهد (Scenes) والطبقات (Layers)</h1>
+  <p class="muted" style="font-size:17px;">المشهد هو اللوحة القابلة للتصدير. كل مشروع يضمّ مشهداً رئيسياً على الأقل،
+    ويمكن أن يضمّ عدة مشاهد (نسخ متعددة من التصميم لمنصات مختلفة). كل مشهد يحتوي طبقات مرتّبة عمودياً بـ z-index.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-layers"/></svg></span>بنية المشهد</h2>
+  <div class="flow">
+    <div class="flow-node gray">Background (خلفية)</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Image / Cutout</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Shape (أشكال)</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Text</div>
+    <div class="flow-arrow">←</div>
+    <div class="flow-node">Logo (الأعلى)</div>
+  </div>
+
+  <p>الـ z-index يحدّد الترتيب — أصغر رقم في الخلف، أكبر رقم فوق. الخلفية دائماً z=0 أو z=10. النصوص والشعار عادة أعلى شي.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>1) إعدادات اللوحة (Canvas)</h2>
+  <p>افتح المشهد من <strong>Open Canvas</strong> في المشروع، أو من:</p>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>OPUS Studio
+    <span class="sep">›</span>Scenes
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>الافتراضي</th><th>الوصف</th></tr></thead>
+    <tbody>
+      <tr><td>Canvas Width</td><td class="num">2048</td><td>عرض اللوحة بالبكسل (64 حتى 8192)</td></tr>
+      <tr><td>Canvas Height</td><td class="num">2048</td><td>ارتفاع اللوحة بالبكسل</td></tr>
+      <tr><td>Aspect Ratio</td><td>1:1</td><td>نسبة العرض للارتفاع — يُملأ من نوع التصميم</td></tr>
+      <tr><td>DPI</td><td class="num">150</td><td>للشاشة 72–150 كافية · للطباعة اجعله 300</td></tr>
+      <tr><td>Background Color</td><td><code>#ffffff</code></td><td>لون الخلفية الافتراضي (لو ما في طبقة خلفية)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>
+      <strong>مقاسات شائعة حسب المنصة:</strong>
+      <ul class="mb-0">
+        <li>Instagram Post (1:1): 1080×1080 أو 2048×2048.</li>
+        <li>Instagram Story / TikTok (9:16): 1080×1920.</li>
+        <li>Facebook Cover (16:9): 1920×1080.</li>
+        <li>Print A4: 2480×3508 بـ DPI=300.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>طبقات [auto] من Auto Compose (Wave 2)</h2>
+  <p>لمّا تضغط <code>Auto Compose Scene</code> من المشروع، يُنشئ الاستوديو 5 طبقات أسماؤها تبدأ بـ <code>[auto]</code>:</p>
+  <ul>
+    <li><code>[auto] Background</code> — شكل ملوّن بـ <code>brand.primary_color</code>، z-index=0.</li>
+    <li><code>[auto] Headline</code> — يدمج الخصم + النص الإعلاني.</li>
+    <li><code>[auto] Subheadline</code> — من brand.tagline (إن وجد).</li>
+    <li><code>[auto] Logo</code> — من brand.logo_primary.</li>
+    <li><code>[auto] CTA</code> — حسب platform (Shop Now / اطلبوا الآن / Book Now).</li>
+    <li><code>[auto] Hero</code> (اختياري) — صورة AI من OpenAI أو Gemini.</li>
+  </ul>
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>أي طبقة اسمها يبدأ بـ <code>[auto]</code> راح تُمسح وتُعاد بناؤها عند كل ضغطة Auto Compose. لو غيّرت اسم الطبقة (أزلت [auto]) فهي تصير محفوظة ولن تُمس.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) أنواع الطبقات (Layer Types)</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>النوع</th><th>الاستخدام</th><th>الحقول الخاصة</th></tr></thead>
+    <tbody>
+      <tr><td><code>Background</code></td><td>خلفية — لون أو صورة كاملة</td><td>Image Data أو لون</td></tr>
+      <tr><td><code>AI Image</code></td><td>صورة مولَّدة بـ AI (Gemini/FLUX)</td><td>AI Engine · AI Model · Seed · Prompt</td></tr>
+      <tr><td><code>Uploaded Image</code></td><td>صورة مرفوعة يدوياً أو مسحوبة من جلسة</td><td>Image Data + Source Image (اختياري)</td></tr>
+      <tr><td><code>Cutout Image</code></td><td>صورة بخلفية شفافة (PNG)</td><td>مثل Uploaded + تحكّم ألفا</td></tr>
+      <tr><td><code>Text</code></td><td>عنوان أو نص داخلي</td><td>Text Content · Font · Size · Color · Align</td></tr>
+      <tr><td><code>Shape</code></td><td>مستطيل، دائرة، خط</td><td>Shape Type · Fill · Stroke</td></tr>
+      <tr><td><code>Icon</code></td><td>أيقونة SVG من المكتبة</td><td>Icon Name · Color</td></tr>
+      <tr><td><code>Logo</code></td><td>لوغو العلامة (يأتي من Brand)</td><td>تلقائياً من brand.logo</td></tr>
+      <tr><td><code>Decorative</code></td><td>زخرفة (خطوط، نقوش)</td><td>Pattern + تحكم</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) خصائص كل طبقة (Geometry)</h2>
+  <ul>
+    <li><strong>Position X · Y:</strong> الإحداثيات بالبكسل (0,0 = الزاوية اليسرى العلوية).</li>
+    <li><strong>Width · Height:</strong> الأبعاد بالبكسل.</li>
+    <li><strong>Rotation:</strong> الدوران بالدرجات.</li>
+    <li><strong>Opacity:</strong> الشفافية (0 شفاف كامل · 1 معتم كامل).</li>
+    <li><strong>Blend Mode:</strong> Normal / Multiply / Screen / Overlay / Darken / Lighten.</li>
+    <li><strong>Z Index:</strong> الترتيب العمودي.</li>
+    <li><strong>Locked:</strong> قفل — لا يمكن تعديله بدون فك القفل.</li>
+    <li><strong>Visible:</strong> إظهار/إخفاء.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>4) طبقة النص (Text)</h2>
+  <p>طبقة النص هي الأكثر استخداماً. الحقول:</p>
+  <ul>
+    <li><strong>Text Content:</strong> النص نفسه — مترجَم (<code>translate=True</code>) لتدعم العربي والإنجليزي.</li>
+    <li><strong>Font:</strong> يختار من الخطوط المحمَّلة في Configuration / Fonts.</li>
+    <li><strong>Font Size:</strong> بالبكسل.</li>
+    <li><strong>Color:</strong> لون النص (من Brand Colors أو hex حر).</li>
+    <li><strong>Align:</strong> Right / Center / Left.</li>
+    <li><strong>Direction:</strong> RTL / LTR — مهم للعربي.</li>
+    <li><strong>Line Height, Letter Spacing:</strong> للتحكم الدقيق.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>دائماً اختر خطاً يدعم العربي (Cairo, Tajawal, IBM Plex Sans Arabic) إذا النص عربي. لو اخترت Inter بس مع نص عربي،
+      سيظهر بـ fallback للخط الافتراضي للنظام وقد يكون شكله غير مرغوب.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>5) طبقة AI Image</h2>
+  <p>لو الطبقة من نوع <code>AI Image</code>، يظهر قسم خاص:</p>
+  <ul>
+    <li><strong>AI Engine:</strong> gemini / flux / openai (حسب التفعيل).</li>
+    <li><strong>AI Model:</strong> gemini-3.1-flash-image-preview (Nano Banana 2) أو gemini-3.1-pro-image-preview أو flux-pro...</li>
+    <li><strong>AI Seed:</strong> رقم عشوائي — احتفظ به لو تريد إعادة إنتاج نفس الصورة لاحقاً.</li>
+    <li><strong>AI Prompt:</strong> الوصف الذي سيُرسَل للـ AI.</li>
+  </ul>
+
+  <p>الفصل 6 يشرح اختيار المحرك الأمثل بالتفصيل.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>6) المشاهد المتعددة (Version Tree)</h2>
+  <p>كل مشهد يكدر يكون له <strong>Parent Scene</strong> — بمعنى أنه نسخة محسّنة من مشهد سابق. هذا يفيد في:</p>
+  <ul>
+    <li>تجربة أكثر من اتجاه فني (A/B test).</li>
+    <li>إنتاج نسخ بمقاسات مختلفة (1:1 للفيد، 9:16 للستوري، 16:9 للفيسبوك) من تصميم أصل واحد.</li>
+    <li>أرشفة الإصدارات القديمة مع بقاء المشهد الحالي.</li>
+  </ul>
+
+  <p>في الاستمارة، اضغط <strong>Fork Scene</strong> (زر على المشهد) لإنشاء نسخة child. يتم نسخ كل الطبقات، ويمكنك التعديل دون أن يؤثر على الأصل.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>7) Thumbnail والحالة (State)</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>State</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip">Draft</span></td><td>قيد التعديل — لم يتم توليد thumbnail بعد</td></tr>
+      <tr><td><span class="chip warn">Rendering</span></td><td>الخادم يبني thumbnail الآن</td></tr>
+      <tr><td><span class="chip ok">Ready</span></td><td>جاهز للتصدير — Thumbnail موجود ومحدَّث</td></tr>
+      <tr><td><span class="chip danger">Error</span></td><td>فشل الرسم — راجع حقل Last Error</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>Thumbnail يتحدّث تلقائياً عند كل حفظ مهم (بعد Pick Session Image، بعد تعديل z-index لطبقة، بعد تغيير خلفية).
+      لو شوفت الحالة Rendering لفترة طويلة، راجع السجلات (Configuration → Generation Log).</div>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="03-sessions-bridge.html">← الجسر مع الجلسات</a>
+    <a class="pager-link" href="05-ai-engines.html">الفصل التالي: محركات الذكاء الاصطناعي →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 5 · المشاهد والطبقات</span>
+    <span>OPUS Studio · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio v19.0.3 — نسخة داخلية — 2026-04-23</div>
+</body>
+</html>

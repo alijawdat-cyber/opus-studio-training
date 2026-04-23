@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإعدادات والمفاتيح — OPUS Studio (Admin)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="private-ribbon">دليل داخلي · OPUS Studio · الفصل 9 · الإعدادات (Admin) · محدّث لـ OPUS v9.1</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86a2 2 0 0 1 3.4 0l8 13.84A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3.3l8-13.84z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand"><span class="brand-badge">OS</span><span>OPUS Studio</span></a>
+    <span class="crumbs"><a href="index.html">الرئيسية</a> / الإعدادات</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="eyebrow">الفصل 9 · للمسؤول فقط · محدّث 2026-04-23</div>
+  <h1>الإعدادات والمفاتيح</h1>
+  <p class="muted" style="font-size:17px;">
+    كل مفاتيح الذكاء الاصطناعي صارت مركزية بصفحة واحدة تحت <strong>OPUS</strong> (موديول الأساس). Studio يقرأها بدون نسخ.
+    الصفحة تقسم إلى ثلاث blocks: Google AI · BFL FLUX · <strong>OpenAI API</strong> (الجديدة في v9.1).
+  </p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-key"/></svg></span>الوصول الرئيسي</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>Settings
+    <span class="sep">›</span>General Settings
+    <span class="sep">›</span>OPUS
+  </div>
+  <p>ثلاث blocks متجاورة: <em>Google AI</em> · <em>BFL FLUX</em> · <em>OpenAI API</em>. كل block فيه مفتاح + إعدادات افتراضية + زر اختبار.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>1) Block: Google AI</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>المفتاح التقني</th><th>الافتراضي</th></tr></thead>
+    <tbody>
+      <tr><td>Google API Key</td><td><code>opus.google_api_key</code></td><td>—</td></tr>
+      <tr><td>Default Model</td><td><code>opus.google_default_model</code></td><td>gemini-3.1-flash-image-preview</td></tr>
+      <tr><td>Test Google Connection</td><td>زر</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>2) Block: BFL FLUX</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>المفتاح التقني</th><th>الافتراضي</th></tr></thead>
+    <tbody>
+      <tr><td>BFL API Key</td><td><code>opus.bfl_api_key</code></td><td>—</td></tr>
+      <tr><td>Safety Tolerance</td><td>Integer 1-5</td><td>2</td></tr>
+      <tr><td>Test BFL Connection</td><td>زر</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>3) Block: OpenAI API <span class="chip accent">جديد v9.1</span></h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>الحقل</th><th>المفتاح التقني</th><th>الافتراضي</th><th>الشرح</th></tr></thead>
+    <tbody>
+      <tr><td>OpenAI API Key</td><td><code>opus.openai_api_key</code></td><td>—</td><td>مفتاح <code>sk-proj-...</code> من platform.openai.com</td></tr>
+      <tr><td>OpenAI Organization</td><td><code>opus.openai_organization</code></td><td>—</td><td>اختياري · <code>org-...</code> لو عندك منظمات متعددة</td></tr>
+      <tr><td>Default Quality</td><td><code>opus.openai_default_quality</code></td><td>medium</td><td>low · medium · high</td></tr>
+      <tr><td>Default Background</td><td><code>opus.openai_default_background</code></td><td>opaque</td><td>opaque · auto</td></tr>
+      <tr><td>Daily Image Limit</td><td><code>opus.openai_daily_limit</code></td><td class="num">100</td><td>سقف يومي للصور المولّدة (حماية من الفاتورة الزائدة)</td></tr>
+      <tr><td>Max Reference Images</td><td><code>opus.max_source_images_openai</code></td><td class="num">16</td><td>حد صور المرجع المرسلة بطلب واحد</td></tr>
+      <tr><td>Test OpenAI Connection</td><td>زر</td><td>—</td><td>يضرب endpoint <code>/v1/models</code> ويعرض النتيجة</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-info">
+    <svg class="icon"><use href="#i-info"/></svg>
+    <div>
+      <strong>قبل كل شي:</strong> gpt-image-2 يتطلب <em>Organization Verification</em> (هوية + سيلفي Persona).
+      روح لـ <a href="https://platform.openai.com/settings/organization/general" target="_blank" rel="noopener">platform.openai.com/settings/organization/general</a>
+      ووثّق المنظمة. بدون توثيق: كل طلب يرجع HTTP 403.
+    </div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>4) إعدادات على مستوى الجلسة</h2>
+  <p>كل جلسة <code>opus.session</code> تورث الافتراضيات من الإعدادات أعلاه، وتقدر تعدّلها لكل جلسة على حدة:</p>
+  <div class="menu-path">
+    <strong>المكان:</strong>
+    <span class="sep">›</span>OPUS
+    <span class="sep">›</span>Sessions
+    <span class="sep">›</span>افتح جلسة
+    <span class="sep">›</span>Tab: AI
+  </div>
+  <ul>
+    <li><strong>AI Provider:</strong> google / bfl / <strong>openai</strong> — يحدد المحرك المستخدم في كل طلبات هاي الجلسة.</li>
+    <li><strong>OpenAI Quality:</strong> low / medium / high (يظهر فقط لمن provider=openai).</li>
+    <li><strong>OpenAI Background:</strong> opaque / auto.</li>
+    <li><strong>OpenAI Variations:</strong> 1-4 (عدد البدائل بضغطة Generate واحدة).</li>
+    <li><strong>OpenAI Output Format:</strong> png / jpeg / webp.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>5) استخدام OpenAI اليومي</h2>
+  <div class="menu-path">
+    <strong>المعاينة:</strong>
+    <span class="sep">›</span>OPUS
+    <span class="sep">›</span>Configuration
+    <span class="sep">›</span>OpenAI Daily Usage
+  </div>
+  <p>يعرض قائمة بكل يوم: التاريخ · عدد الطلبات · مجموع الـtokens · الكلفة التقديرية بالدولار. تقدر تصدّره CSV من زر الإجراءات.</p>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>6) الصلاحيات</h2>
+  <div class="menu-path">
+    <strong>القائمة:</strong>
+    <span class="sep">›</span>Settings
+    <span class="sep">›</span>Users & Companies
+    <span class="sep">›</span>Users
+    <span class="sep">›</span>اختر المستخدم
+    <span class="sep">›</span>Other Rights
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>المجموعة</th><th>XML ID</th><th>يُعطى لمن</th></tr></thead>
+    <tbody>
+      <tr><td>OPUS / User</td><td><code>opus.group_opus_user</code></td><td>أي مستخدم يصور أو يرفع صور</td></tr>
+      <tr><td>OPUS / Manager</td><td><code>opus.group_opus_manager</code></td><td>مدير OPUS · يعدّل المفاتيح</td></tr>
+      <tr><td>OPUS Studio / Designer</td><td><code>opus_studio.group_opus_studio_designer</code></td><td>فريق التسويق والمصممون</td></tr>
+      <tr><td>OPUS Studio / Manager</td><td><code>opus_studio.group_opus_studio_manager</code></td><td>مدير التسويق · المسؤول التقني</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <svg class="icon"><use href="#i-alert"/></svg>
+    <div>فقط <strong>OPUS / Manager</strong> يشوف ويعدّل مفاتيح API. Designer عنده حق الاستخدام بس.</div>
+  </div>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-check"/></svg></span>7) الصيانة الدورية</h2>
+  <ul>
+    <li><strong>يومياً:</strong> راجع <em>OpenAI Daily Usage</em> لو فعّلت OpenAI — النمو المفاجئ مؤشر سوء استخدام.</li>
+    <li><strong>أسبوعياً:</strong> راجع Generation Log لكشف البرومبتات المكرّرة بدون داعٍ.</li>
+    <li><strong>شهرياً:</strong> قارن الكلفة بالميزانية وعدّل <code>opus_openai_daily_limit</code> إن لزم.</li>
+    <li><strong>ربع سنوي:</strong> دوّر مفتاح OpenAI (revoke + reissue) للأمان.</li>
+  </ul>
+
+  <h2><span class="icon-wrap"><svg class="icon"><use href="#i-info"/></svg></span>8) أرقام الموديولين اليوم</h2>
+  <div class="card">
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>الحقيقة</th><th>القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>إصدار OPUS الأساس</td><td><code>19.0.9.1.0</code> · مع OpenAI gpt-image-2</td></tr>
+        <tr><td>إصدار OPUS Studio</td><td><code>19.0.3.0.0</code> · Wave 2 Core</td></tr>
+        <tr><td>المحركات المدعومة</td><td>Google Gemini · BFL FLUX · OpenAI gpt-image-2</td></tr>
+        <tr><td>قواعد البيانات المعتمدة</td><td class="num">10 (5 DEV + 5 PROD)</td></tr>
+        <tr><td>الحد اليومي الافتراضي لـ OpenAI</td><td class="num">100 صورة</td></tr>
+        <tr><td>الحد الأعلى لصور المرجع</td><td class="num">16 صورة/طلب</td></tr>
+        <tr><td>موديل التتبع اليومي</td><td><code>opus.openai.usage</code></td></tr>
+        <tr><td>ويزرد التعديل</td><td><code>opus.image.edit.wizard</code> (new/replace/both)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small mt-0">المصدر: <code>jawdat-hub/shared/opus/</code> + <code>jawdat-hub/shared/opus_studio/</code> — 2026-04-23.</p>
+  </div>
+
+  <hr>
+  <nav class="pager">
+    <a class="pager-link" href="07-generation-logs.html">← السجل والتصدير</a>
+    <a class="pager-link" href="index.html">الرئيسية →</a>
+  </nav>
+
+  <div class="footer">
+    <span>الفصل 9 · الإعدادات (Admin)</span>
+    <span>OPUS v9.1 · OPUS Studio v19.0.3 · 2026-04-23</span>
+  </div>
+</main>
+
+<div class="print-watermark">دليل OPUS Studio — محدّث لـ OPUS v9.1 — 2026-04-23</div>
+</body>
+</html>
